@@ -196,11 +196,13 @@ export async function fetchMisaViaProxy(fecha: string): Promise<MisaDiaria> {
 }
 
 /**
- * Prioridad de carga para Lecturas del Día:
+ * Prioridad de carga pública para Lecturas del Día:
  * 1) `localStorage` (`misa:{fecha}`).
- * 2) Firestore `lecturas/{fecha}`.
- * 3) Proxy propio `/api/lecturas?fecha={fecha}` (UTF-8 estricto -> windows-1252).
- * 4) Estado sereno / datos de respaldo locales si aún no hay proxy o documento.
+ * 2) Firestore `lecturas/{fecha}` (poblado por GitHub Actions o `/admin`).
+ * 3) Estado sereno / ejemplo de referencia local si aún no hay documento.
+ *
+ * Nunca realiza `fetch` directo desde el navegador a `eucaristiadiaria.cl`
+ * (evita errores CORS y dependencias del cliente).
  */
 export async function obtenerMisaDiaria(
   fecha: string,
@@ -252,38 +254,27 @@ export async function obtenerMisaDiaria(
         }
       }
     } catch {
-      // Continuar al proxy propio si Firestore falla o no hay permiso aún
+      // Continuar al respaldo sereno si Firestore falla o no hay permiso aún
     }
   }
 
-  // 3) Proxy propio del mismo dominio (/api/lecturas)
-  try {
-    const misaProxy = await fetchMisaViaProxy(fecha);
-    guardarCacheMisa(misaProxy);
+  // 3) Respaldo sereno sin fetch directo desde el navegador
+  const ejemploCoincidente = DIAS_LECTURAS.find((d) => d.id === fecha);
+  if (ejemploCoincidente) {
     return {
       estado: 'ok',
-      misa: misaProxy,
-      origen: 'proxy',
-    };
-  } catch {
-    // 4) Respaldo sereno sin proxies de terceros
-    const ejemploCoincidente = DIAS_LECTURAS.find((d) => d.id === fecha);
-    if (ejemploCoincidente) {
-      return {
-        estado: 'ok',
-        misa: convertirDiaLocalAMisa(ejemploCoincidente, fecha),
-        origen: 'local',
-      };
-    }
-
-    return {
-      estado: 'sin-datos',
-      misa: null,
-      origen: 'ninguno',
-      mensaje:
-        'Aún no hay lecturas guardadas para esta fecha. Puedes pegarlas y publicarlas desde /admin, activar el proxy /api/lecturas en el despliegue o explorar los ejemplos de referencia disponibles.',
+      misa: convertirDiaLocalAMisa(ejemploCoincidente, fecha),
+      origen: 'local',
     };
   }
+
+  return {
+    estado: 'sin-datos',
+    misa: null,
+    origen: 'ninguno',
+    mensaje:
+      'Aún no hay lecturas publicadas para esta fecha. Cuando la sincronización diaria las guarde en Firestore o se publiquen desde /admin, aparecerán aquí automáticamente.',
+  };
 }
 
 /**

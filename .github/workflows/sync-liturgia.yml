@@ -1,0 +1,42 @@
+name: Sync Liturgia y Lecturas
+
+on:
+  schedule:
+    # 04:00 UTC = 01:00 AM en Chile (horario de verano) / 00:00 AM (horario de invierno)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha específica a sincronizar (YYYY-MM-DD, opcional)'
+        required: false
+        type: string
+      force:
+        description: 'Sobrescribir documentos existentes en Firestore'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Sync Lecturas del Día y Liturgia de las Horas
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FECHA_MANUAL: ${{ inputs.fecha }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: npx tsx scripts/sync-contenido.ts
