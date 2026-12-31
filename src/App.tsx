@@ -53,7 +53,12 @@ function leerTemaInicial(): TemaLectura {
 
 export default function App() {
   const [rutaEspecial, setRutaEspecial] = useState<RutaEspecial>(detectarRutaEspecial);
-  const [seccionActiva, setSeccionActiva] = useState<SeccionId>('inicio');
+  const [seccionActiva, setSeccionActiva] = useState<SeccionId>(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('libro')) {
+      return 'biblia';
+    }
+    return 'inicio';
+  });
   const [tamanoFuente, setTamanoFuente] = useState<TamanoFuente>(leerTamanoInicial);
   const [tema, setTema] = useState<TemaLectura>(leerTemaInicial);
   const [fichaCatecismoDestacada, setFichaCatecismoDestacada] = useState<string | null>(null);
