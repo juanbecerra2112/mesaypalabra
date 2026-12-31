@@ -1,0 +1,8 @@
+{
+  "name": "Mesa y Palabra",
+  "description": "Iniciativa laica, gratuita y sin fines de lucro para acercar las lecturas diarias, el Santo Rosario, la Biblia Católica, la liturgia, el Catecismo y el Derecho Canónico desde fuentes oficiales de la Iglesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
