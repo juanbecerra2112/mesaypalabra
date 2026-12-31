@@ -11,9 +11,13 @@ const USER_AGENT =
   'Mozilla/5.0 (compatible; MesaYPalabra/1.0; +iniciativa-laica-sin-fines-de-lucro)';
 
 const RAMAS_GITHUB = ['main', 'master'] as const;
-const PAUSA_MS = 450;
+const PAUSA_MS = 1500;
+const DIAS_FUTUROS_LECTURAS = 45;
+const DIAS_FUTUROS_HORAS = 7;
 
 const ZONA_HORARIA_CL = 'America/Santiago';
+
+let ultimaDescargaHttpMs = 0;
 
 function esperar(ms: number): Promise<void> {
   return new Promise((resolve) => {
@@ -45,7 +49,24 @@ function formatearFechaSantiago(fecha: Date): string {
   }).format(fecha);
 }
 
-function obtenerFechasASincronizar(): string[] {
+function generarRangoFechas(hoyCL: string, diasFuturos: number): string[] {
+  const [anio, mes, dia] = hoyCL.split('-').map(Number);
+
+  // Anclar en 12:00 UTC evita cualquier salto por cambio de horario en America/Santiago
+  const fechas: string[] = [];
+  for (let offset = 0; offset <= diasFuturos; offset += 1) {
+    const d = new Date(Date.UTC(anio, mes - 1, dia + offset, 12, 0, 0));
+    fechas.push(formatearFechaSantiago(d));
+  }
+  return fechas;
+}
+
+function obtenerVentanasASincronizar(): {
+  hoyCL: string;
+  fechasLecturas: string[];
+  fechasHoras: string[];
+} {
+  const hoyCL = formatearFechaSantiago(new Date());
   const manual = (process.env.FECHA_MANUAL ?? '').trim();
   if (manual) {
     if (!esFechaISOValida(manual)) {
@@ -53,17 +74,14 @@ function obtenerFechasASincronizar(): string[] {
         `FECHA_MANUAL inválida ("${manual}"). Usa el formato YYYY-MM-DD.`
       );
     }
-    return [manual];
+    return { hoyCL, fechasLecturas: [manual], fechasHoras: [manual] };
   }
 
-  const hoyCL = formatearFechaSantiago(new Date());
-  const [anio, mes, dia] = hoyCL.split('-').map(Number);
-
-  // Anclar en 12:00 UTC evita cualquier salto por cambio de horario en America/Santiago
-  return [0, 1, 2].map((offset) => {
-    const d = new Date(Date.UTC(anio, mes - 1, dia + offset, 12, 0, 0));
-    return formatearFechaSantiago(d);
-  });
+  return {
+    hoyCL,
+    fechasLecturas: generarRangoFechas(hoyCL, DIAS_FUTUROS_LECTURAS),
+    fechasHoras: generarRangoFechas(hoyCL, DIAS_FUTUROS_HORAS),
+  };
 }
 
 function inicializarFirestore(): Firestore {
@@ -147,23 +165,35 @@ function limpiarHtmlConCheerio(html: string): string {
 async function fetchTextoLimpio(
   url: string
 ): Promise<{ ok: true; texto: string; status: number } | { ok: false; status: number }> {
-  const respuesta = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'User-Agent': USER_AGENT,
-      Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'es-ES,es;q=0.9',
-    },
-  });
-
-  if (!respuesta.ok) {
-    return { ok: false, status: respuesta.status };
+  // Pausa de 1500 ms únicamente entre descargas HTTP reales
+  if (ultimaDescargaHttpMs > 0) {
+    const transcurrido = Date.now() - ultimaDescargaHttpMs;
+    if (transcurrido < PAUSA_MS) {
+      await esperar(PAUSA_MS - transcurrido);
+    }
   }
 
-  const buffer = await respuesta.arrayBuffer();
-  const html = decodificarBytes(buffer);
-  const texto = limpiarHtmlConCheerio(html);
-  return { ok: true, texto, status: respuesta.status };
+  try {
+    const respuesta = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'es-ES,es;q=0.9',
+      },
+    });
+
+    if (!respuesta.ok) {
+      return { ok: false, status: respuesta.status };
+    }
+
+    const buffer = await respuesta.arrayBuffer();
+    const html = decodificarBytes(buffer);
+    const texto = limpiarHtmlConCheerio(html);
+    return { ok: true, texto, status: respuesta.status };
+  } finally {
+    ultimaDescargaHttpMs = Date.now();
+  }
 }
 
 function tieneContenidoHora(hora: HoraLiturgica): boolean {
@@ -271,8 +301,6 @@ async function descargarHoraGitHub(
       solo404 = false;
       ultimoError = error instanceof Error ? error.message : String(error);
     }
-
-    await esperar(PAUSA_MS);
   }
 
   if (solo404) {
@@ -284,7 +312,8 @@ async function descargarHoraGitHub(
 async function sincronizarLiturgiaHoras(
   db: Firestore,
   fecha: string,
-  forceSync: boolean
+  forceSync: boolean,
+  esDiaFuturo: boolean
 ): Promise<number> {
   const refDia = db.collection('liturgia_horas').doc(fecha);
   const horasDisponibles = new Set<HoraId>();
@@ -317,16 +346,20 @@ async function sincronizarLiturgiaHoras(
       guardadasNuevas += 1;
       console.log(`[liturgia_horas/${fecha}/${horaId}] Guardada.`);
     } else if ('notFound' in resultado) {
-      console.log(
-        `[liturgia_horas/${fecha}/${horaId}] No publicada aún (404).`
-      );
+      if (esDiaFuturo) {
+        console.log(
+          `[liturgia_horas/${fecha}/${horaId}] Día futuro aún no publicado (404, omitida sin error).`
+        );
+      } else {
+        console.log(
+          `[liturgia_horas/${fecha}/${horaId}] No publicada aún (404).`
+        );
+      }
     } else {
       console.warn(
         `[liturgia_horas/${fecha}/${horaId}] Error (${resultado.error}) en ${resultado.url}`
       );
     }
-
-    await esperar(PAUSA_MS);
   }
 
   if (horasDisponibles.size > 0) {
@@ -352,20 +385,25 @@ async function sincronizarLiturgiaHoras(
 async function main(): Promise<void> {
   const forceSync =
     String(process.env.FORCE_SYNC ?? '').trim().toLowerCase() === 'true';
-  const fechas = obtenerFechasASincronizar();
+  const { hoyCL, fechasLecturas, fechasHoras } = obtenerVentanasASincronizar();
 
   console.log(
-    `Iniciando sincronización (${ZONA_HORARIA_CL}) para: ${fechas.join(', ')} · force=${forceSync}`
+    `Iniciando sincronización (${ZONA_HORARIA_CL}) · force=${forceSync}\n` +
+      `  lecturas (${fechasLecturas.length} día(s)): ${fechasLecturas[0]} → ${fechasLecturas[fechasLecturas.length - 1]}\n` +
+      `  liturgia_horas (${fechasHoras.length} día(s)): ${fechasHoras[0]} → ${fechasHoras[fechasHoras.length - 1]}`
   );
 
   const db = inicializarFirestore();
 
-  for (const fecha of fechas) {
-    console.log(`\n=== Procesando ${fecha} ===`);
+  console.log('\n=== Ventana Lecturas del Día ===');
+  for (const fecha of fechasLecturas) {
     await sincronizarMisaDiaria(db, fecha, forceSync);
-    await esperar(PAUSA_MS);
-    await sincronizarLiturgiaHoras(db, fecha, forceSync);
-    await esperar(PAUSA_MS);
+  }
+
+  console.log('\n=== Ventana Liturgia de las Horas ===');
+  for (const fecha of fechasHoras) {
+    const esDiaFuturo = fecha > hoyCL;
+    await sincronizarLiturgiaHoras(db, fecha, forceSync, esDiaFuturo);
   }
 
   console.log('\nSincronización finalizada.');
