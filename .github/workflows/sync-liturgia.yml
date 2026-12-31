@@ -22,6 +22,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,6 +38,6 @@ jobs:
       - name: Sync Lecturas del Día y Liturgia de las Horas
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          FECHA_MANUAL: ${{ inputs.fecha }}
-          FORCE_SYNC: ${{ inputs.force }}
+          FECHA_MANUAL: ${{ inputs.fecha || '' }}
+          FORCE_SYNC: ${{ inputs.force && 'true' || 'false' }}
         run: npx tsx scripts/sync-contenido.ts
