@@ -7,7 +7,11 @@
     "testamento": "AT",
     "grupo": "pentateuco",
     "cantidadCapitulos": 50,
-    "alias": ["Gén", "Gen", "Ge"]
+    "alias": [
+      "Gén",
+      "Gen",
+      "Ge"
+    ]
   },
   {
     "id": "exodo",
@@ -17,7 +21,11 @@
     "testamento": "AT",
     "grupo": "pentateuco",
     "cantidadCapitulos": 40,
-    "alias": ["Éx", "Exod", "Exo"]
+    "alias": [
+      "Éx",
+      "Exod",
+      "Exo"
+    ]
   },
   {
     "id": "levitico",
@@ -27,7 +35,10 @@
     "testamento": "AT",
     "grupo": "pentateuco",
     "cantidadCapitulos": 27,
-    "alias": ["Lev", "Le"]
+    "alias": [
+      "Lev",
+      "Le"
+    ]
   },
   {
     "id": "numeros",
@@ -37,7 +48,11 @@
     "testamento": "AT",
     "grupo": "pentateuco",
     "cantidadCapitulos": 36,
-    "alias": ["Núm", "Num", "Nu"]
+    "alias": [
+      "Núm",
+      "Num",
+      "Nu"
+    ]
   },
   {
     "id": "deuteronomio",
@@ -47,7 +62,10 @@
     "testamento": "AT",
     "grupo": "pentateuco",
     "cantidadCapitulos": 34,
-    "alias": ["Deut", "Deu"]
+    "alias": [
+      "Deut",
+      "Deu"
+    ]
   },
   {
     "id": "josue",
@@ -57,7 +75,9 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 24,
-    "alias": ["Js"]
+    "alias": [
+      "Js"
+    ]
   },
   {
     "id": "jueces",
@@ -67,7 +87,11 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 21,
-    "alias": ["Juec", "Jc", "Jdg"]
+    "alias": [
+      "Juec",
+      "Jc",
+      "Jdg"
+    ]
   },
   {
     "id": "rut",
@@ -77,7 +101,10 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 4,
-    "alias": ["Ruth", "Ru"]
+    "alias": [
+      "Ruth",
+      "Ru"
+    ]
   },
   {
     "id": "1-samuel",
@@ -88,7 +115,16 @@
     "grupo": "historicos",
     "cantidadCapitulos": 31,
     "subtituloClasico": "1 Reyes (Vulgata / Torres Amat)",
-    "alias": ["1 Reyes", "1 Regum", "1 Sa", "1 Sam", "1 S", "I Samuel", "I Reyes", "1 Re (Vg)"]
+    "alias": [
+      "1 Reyes",
+      "1 Regum",
+      "1 Sa",
+      "1 Sam",
+      "1 S",
+      "I Samuel",
+      "I Reyes",
+      "1 Re (Vg)"
+    ]
   },
   {
     "id": "2-samuel",
@@ -99,7 +135,16 @@
     "grupo": "historicos",
     "cantidadCapitulos": 24,
     "subtituloClasico": "2 Reyes (Vulgata / Torres Amat)",
-    "alias": ["2 Reyes", "2 Regum", "2 Sa", "2 Sam", "2 S", "II Samuel", "II Reyes", "2 Re (Vg)"]
+    "alias": [
+      "2 Reyes",
+      "2 Regum",
+      "2 Sa",
+      "2 Sam",
+      "2 S",
+      "II Samuel",
+      "II Reyes",
+      "2 Re (Vg)"
+    ]
   },
   {
     "id": "1-reyes",
@@ -110,7 +155,14 @@
     "grupo": "historicos",
     "cantidadCapitulos": 22,
     "subtituloClasico": "3 Reyes (Vulgata / Torres Amat)",
-    "alias": ["3 Reyes", "3 Regum", "1 R", "3 Re", "3 R", "III Reyes"]
+    "alias": [
+      "3 Reyes",
+      "3 Regum",
+      "1 R",
+      "3 Re",
+      "3 R",
+      "III Reyes"
+    ]
   },
   {
     "id": "2-reyes",
@@ -121,7 +173,14 @@
     "grupo": "historicos",
     "cantidadCapitulos": 25,
     "subtituloClasico": "4 Reyes (Vulgata / Torres Amat)",
-    "alias": ["4 Reyes", "4 Regum", "2 R", "4 Re", "4 R", "IV Reyes"]
+    "alias": [
+      "4 Reyes",
+      "4 Regum",
+      "2 R",
+      "4 Re",
+      "4 R",
+      "IV Reyes"
+    ]
   },
   {
     "id": "1-cronicas",
@@ -132,7 +191,14 @@
     "grupo": "historicos",
     "cantidadCapitulos": 29,
     "subtituloClasico": "1 Paralipómenos",
-    "alias": ["1 Paralipómenos", "1 Paralipomenos", "1 Par", "Paralipómenos", "I Crónicas", "1 Cro"]
+    "alias": [
+      "1 Paralipómenos",
+      "1 Paralipomenos",
+      "1 Par",
+      "Paralipómenos",
+      "I Crónicas",
+      "1 Cro"
+    ]
   },
   {
     "id": "2-cronicas",
@@ -143,7 +209,13 @@
     "grupo": "historicos",
     "cantidadCapitulos": 36,
     "subtituloClasico": "2 Paralipómenos",
-    "alias": ["2 Paralipómenos", "2 Paralipomenos", "2 Par", "II Crónicas", "2 Cro"]
+    "alias": [
+      "2 Paralipómenos",
+      "2 Paralipomenos",
+      "2 Par",
+      "II Crónicas",
+      "2 Cro"
+    ]
   },
   {
     "id": "esdras",
@@ -154,7 +226,11 @@
     "grupo": "historicos",
     "cantidadCapitulos": 10,
     "subtituloClasico": "1 Esdras (Vulgata)",
-    "alias": ["1 Esdras", "1 Esd", "Esdr"]
+    "alias": [
+      "1 Esdras",
+      "1 Esd",
+      "Esdr"
+    ]
   },
   {
     "id": "nehemias",
@@ -165,7 +241,12 @@
     "grupo": "historicos",
     "cantidadCapitulos": 13,
     "subtituloClasico": "2 Esdras (Vulgata / Torres Amat)",
-    "alias": ["2 Esdras", "2 Esd", "Ne", "Neh."]
+    "alias": [
+      "2 Esdras",
+      "2 Esd",
+      "Ne",
+      "Neh."
+    ]
   },
   {
     "id": "tobias",
@@ -175,7 +256,11 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 14,
-    "alias": ["Tb", "Tobias", "Tobi"],
+    "alias": [
+      "Tb",
+      "Tobias",
+      "Tobi"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -186,7 +271,10 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 16,
-    "alias": ["Judith", "Jud"],
+    "alias": [
+      "Judith",
+      "Jud"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -197,7 +285,10 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 10,
-    "alias": ["Esther", "Es"],
+    "alias": [
+      "Esther",
+      "Es"
+    ],
     "tieneAdicionesDeuterocanonicas": true
   },
   {
@@ -208,7 +299,12 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 16,
-    "alias": ["1 M", "1 Ma", "1Mc", "I Macabeos"],
+    "alias": [
+      "1 M",
+      "1 Ma",
+      "1Mc",
+      "I Macabeos"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -219,7 +315,12 @@
     "testamento": "AT",
     "grupo": "historicos",
     "cantidadCapitulos": 15,
-    "alias": ["2 M", "2 Ma", "2Mc", "II Macabeos"],
+    "alias": [
+      "2 M",
+      "2 Ma",
+      "2Mc",
+      "II Macabeos"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -230,7 +331,9 @@
     "testamento": "AT",
     "grupo": "sapienciales",
     "cantidadCapitulos": 42,
-    "alias": ["Jb"]
+    "alias": [
+      "Jb"
+    ]
   },
   {
     "id": "salmos",
@@ -241,7 +344,13 @@
     "grupo": "sapienciales",
     "cantidadCapitulos": 150,
     "subtituloClasico": "Salterio (numeración Vulgata)",
-    "alias": ["Salterio", "Salmo", "Sl", "Ps", "Psalmos"]
+    "alias": [
+      "Salterio",
+      "Salmo",
+      "Sl",
+      "Ps",
+      "Psalmos"
+    ]
   },
   {
     "id": "proverbios",
@@ -251,7 +360,11 @@
     "testamento": "AT",
     "grupo": "sapienciales",
     "cantidadCapitulos": 31,
-    "alias": ["Pr", "Pro", "Prv"]
+    "alias": [
+      "Pr",
+      "Pro",
+      "Prv"
+    ]
   },
   {
     "id": "eclesiastes",
@@ -262,7 +375,14 @@
     "grupo": "sapienciales",
     "cantidadCapitulos": 12,
     "subtituloClasico": "Cohélet",
-    "alias": ["Cohélet", "Cohelet", "Qohelet", "Qo", "Qoh", "Ec"]
+    "alias": [
+      "Cohélet",
+      "Cohelet",
+      "Qohelet",
+      "Qo",
+      "Qoh",
+      "Ec"
+    ]
   },
   {
     "id": "cantar",
@@ -272,7 +392,13 @@
     "testamento": "AT",
     "grupo": "sapienciales",
     "cantidadCapitulos": 8,
-    "alias": ["Cantar", "Cantares", "Ct", "Cnt", "Cánticos"]
+    "alias": [
+      "Cantar",
+      "Cantares",
+      "Ct",
+      "Cnt",
+      "Cánticos"
+    ]
   },
   {
     "id": "sabiduria",
@@ -283,7 +409,11 @@
     "grupo": "sapienciales",
     "cantidadCapitulos": 19,
     "subtituloClasico": "Sabiduría de Salomón",
-    "alias": ["Sb", "Sabiduría de Salomón", "Sap"],
+    "alias": [
+      "Sb",
+      "Sabiduría de Salomón",
+      "Sap"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -295,7 +425,14 @@
     "grupo": "sapienciales",
     "cantidadCapitulos": 51,
     "subtituloClasico": "Sirácida",
-    "alias": ["Sirácida", "Siracida", "Sirácide", "Ben Sirá", "Sir", "Si"],
+    "alias": [
+      "Sirácida",
+      "Siracida",
+      "Sirácide",
+      "Ben Sirá",
+      "Sir",
+      "Si"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -306,7 +443,10 @@
     "testamento": "AT",
     "grupo": "profetas-mayores",
     "cantidadCapitulos": 66,
-    "alias": ["Isa", "Isaias"]
+    "alias": [
+      "Isa",
+      "Isaias"
+    ]
   },
   {
     "id": "jeremias",
@@ -316,7 +456,10 @@
     "testamento": "AT",
     "grupo": "profetas-mayores",
     "cantidadCapitulos": 52,
-    "alias": ["Jer", "Jeremias"]
+    "alias": [
+      "Jer",
+      "Jeremias"
+    ]
   },
   {
     "id": "lamentaciones",
@@ -327,7 +470,11 @@
     "grupo": "profetas-mayores",
     "cantidadCapitulos": 5,
     "subtituloClasico": "Lamentaciones de Jeremías",
-    "alias": ["Lm", "Lamentaciones de Jeremías", "Trenos"]
+    "alias": [
+      "Lm",
+      "Lamentaciones de Jeremías",
+      "Trenos"
+    ]
   },
   {
     "id": "baruc",
@@ -337,7 +484,10 @@
     "testamento": "AT",
     "grupo": "profetas-mayores",
     "cantidadCapitulos": 6,
-    "alias": ["Ba", "Baruch"],
+    "alias": [
+      "Ba",
+      "Baruch"
+    ],
     "esDeuterocanonico": true
   },
   {
@@ -348,7 +498,10 @@
     "testamento": "AT",
     "grupo": "profetas-mayores",
     "cantidadCapitulos": 48,
-    "alias": ["Eze", "Ezeq"]
+    "alias": [
+      "Eze",
+      "Ezeq"
+    ]
   },
   {
     "id": "daniel",
@@ -357,8 +510,11 @@
     "abreviatura": "Dn",
     "testamento": "AT",
     "grupo": "profetas-mayores",
-    "cantidadCapitulos": 14,
-    "alias": ["Dan", "Da"],
+    "cantidadCapitulos": 12,
+    "alias": [
+      "Dan",
+      "Da"
+    ],
     "tieneAdicionesDeuterocanonicas": true
   },
   {
@@ -369,7 +525,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 14,
-    "alias": ["Osea", "Os."]
+    "alias": [
+      "Osea",
+      "Os."
+    ]
   },
   {
     "id": "joel",
@@ -378,8 +537,11 @@
     "abreviatura": "Jl",
     "testamento": "AT",
     "grupo": "profetas-menores",
-    "cantidadCapitulos": 4,
-    "alias": ["Joe", "Jl."]
+    "cantidadCapitulos": 3,
+    "alias": [
+      "Joe",
+      "Jl."
+    ]
   },
   {
     "id": "amos",
@@ -389,7 +551,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 9,
-    "alias": ["Amos", "Am."]
+    "alias": [
+      "Amos",
+      "Am."
+    ]
   },
   {
     "id": "abdias",
@@ -399,7 +564,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 1,
-    "alias": ["Ab", "Abdias"]
+    "alias": [
+      "Ab",
+      "Abdias"
+    ]
   },
   {
     "id": "jonas",
@@ -409,7 +577,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 4,
-    "alias": ["Jn (AT)", "Jonas"]
+    "alias": [
+      "Jn (AT)",
+      "Jonas"
+    ]
   },
   {
     "id": "miqueas",
@@ -419,7 +590,11 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 7,
-    "alias": ["Mi", "Mq", "Mic"]
+    "alias": [
+      "Mi",
+      "Mq",
+      "Mic"
+    ]
   },
   {
     "id": "nahum",
@@ -429,7 +604,11 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 3,
-    "alias": ["Na", "Nahum", "Naum"]
+    "alias": [
+      "Na",
+      "Nahum",
+      "Naum"
+    ]
   },
   {
     "id": "habacuc",
@@ -439,7 +618,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 3,
-    "alias": ["Ha", "Habac"]
+    "alias": [
+      "Ha",
+      "Habac"
+    ]
   },
   {
     "id": "sofonias",
@@ -449,7 +631,11 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 3,
-    "alias": ["So", "Sf", "Sofonias"]
+    "alias": [
+      "So",
+      "Sf",
+      "Sofonias"
+    ]
   },
   {
     "id": "ageo",
@@ -459,7 +645,10 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 2,
-    "alias": ["Ag.", "Hag"]
+    "alias": [
+      "Ag.",
+      "Hag"
+    ]
   },
   {
     "id": "zacarias",
@@ -469,7 +658,11 @@
     "testamento": "AT",
     "grupo": "profetas-menores",
     "cantidadCapitulos": 14,
-    "alias": ["Za", "Zacarias", "Zc"]
+    "alias": [
+      "Za",
+      "Zacarias",
+      "Zc"
+    ]
   },
   {
     "id": "malaquias",
@@ -478,8 +671,11 @@
     "abreviatura": "Mal",
     "testamento": "AT",
     "grupo": "profetas-menores",
-    "cantidadCapitulos": 3,
-    "alias": ["Ml", "Malaquias"]
+    "cantidadCapitulos": 4,
+    "alias": [
+      "Ml",
+      "Malaquias"
+    ]
   },
   {
     "id": "mateo",
@@ -489,7 +685,11 @@
     "testamento": "NT",
     "grupo": "evangelios",
     "cantidadCapitulos": 28,
-    "alias": ["Evangelio según san Mateo", "San Mateo", "Mat"]
+    "alias": [
+      "Evangelio según san Mateo",
+      "San Mateo",
+      "Mat"
+    ]
   },
   {
     "id": "marcos",
@@ -499,7 +699,12 @@
     "testamento": "NT",
     "grupo": "evangelios",
     "cantidadCapitulos": 16,
-    "alias": ["Evangelio según san Marcos", "San Marcos", "Mar", "Mr"]
+    "alias": [
+      "Evangelio según san Marcos",
+      "San Marcos",
+      "Mar",
+      "Mr"
+    ]
   },
   {
     "id": "lucas",
@@ -509,7 +714,11 @@
     "testamento": "NT",
     "grupo": "evangelios",
     "cantidadCapitulos": 24,
-    "alias": ["Evangelio según san Lucas", "San Lucas", "Luc"]
+    "alias": [
+      "Evangelio según san Lucas",
+      "San Lucas",
+      "Luc"
+    ]
   },
   {
     "id": "juan",
@@ -519,7 +728,11 @@
     "testamento": "NT",
     "grupo": "evangelios",
     "cantidadCapitulos": 21,
-    "alias": ["Evangelio según san Juan", "San Juan", "Jo"]
+    "alias": [
+      "Evangelio según san Juan",
+      "San Juan",
+      "Jo"
+    ]
   },
   {
     "id": "hechos",
@@ -529,7 +742,13 @@
     "testamento": "NT",
     "grupo": "hechos",
     "cantidadCapitulos": 28,
-    "alias": ["Hechos", "Actos de los Apóstoles", "Act", "Hech", "Hch."]
+    "alias": [
+      "Hechos",
+      "Actos de los Apóstoles",
+      "Act",
+      "Hech",
+      "Hch."
+    ]
   },
   {
     "id": "romanos",
@@ -539,7 +758,11 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 16,
-    "alias": ["Carta a los Romanos", "Rm", "Ro"]
+    "alias": [
+      "Carta a los Romanos",
+      "Rm",
+      "Ro"
+    ]
   },
   {
     "id": "1-corintios",
@@ -549,7 +772,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 16,
-    "alias": ["Primera Carta a los Corintios", "1 Co", "1Co", "1Cor", "I Corintios"]
+    "alias": [
+      "Primera Carta a los Corintios",
+      "1 Co",
+      "1Co",
+      "1Cor",
+      "I Corintios"
+    ]
   },
   {
     "id": "2-corintios",
@@ -559,7 +788,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 13,
-    "alias": ["Segunda Carta a los Corintios", "2 Co", "2Co", "2Cor", "II Corintios"]
+    "alias": [
+      "Segunda Carta a los Corintios",
+      "2 Co",
+      "2Co",
+      "2Cor",
+      "II Corintios"
+    ]
   },
   {
     "id": "galatas",
@@ -569,7 +804,12 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 6,
-    "alias": ["Carta a los Gálatas", "Ga", "Gal", "Galatas"]
+    "alias": [
+      "Carta a los Gálatas",
+      "Ga",
+      "Gal",
+      "Galatas"
+    ]
   },
   {
     "id": "efesios",
@@ -579,7 +819,10 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 6,
-    "alias": ["Carta a los Efesios", "Efe"]
+    "alias": [
+      "Carta a los Efesios",
+      "Efe"
+    ]
   },
   {
     "id": "filipenses",
@@ -589,7 +832,11 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 4,
-    "alias": ["Carta a los Filipenses", "Fil", "Fl"]
+    "alias": [
+      "Carta a los Filipenses",
+      "Fil",
+      "Fl"
+    ]
   },
   {
     "id": "colosenses",
@@ -599,7 +846,10 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 4,
-    "alias": ["Carta a los Colosenses", "Cl"]
+    "alias": [
+      "Carta a los Colosenses",
+      "Cl"
+    ]
   },
   {
     "id": "1-tesalonicenses",
@@ -609,7 +859,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 5,
-    "alias": ["Primera Carta a los Tesalonicenses", "1 Ts", "1Tes", "1Ts", "I Tesalonicenses"]
+    "alias": [
+      "Primera Carta a los Tesalonicenses",
+      "1 Ts",
+      "1Tes",
+      "1Ts",
+      "I Tesalonicenses"
+    ]
   },
   {
     "id": "2-tesalonicenses",
@@ -619,7 +875,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 3,
-    "alias": ["Segunda Carta a los Tesalonicenses", "2 Ts", "2Tes", "2Ts", "II Tesalonicenses"]
+    "alias": [
+      "Segunda Carta a los Tesalonicenses",
+      "2 Ts",
+      "2Tes",
+      "2Ts",
+      "II Tesalonicenses"
+    ]
   },
   {
     "id": "1-timoteo",
@@ -629,7 +891,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 6,
-    "alias": ["Primera Carta a Timoteo", "1 Tm", "1Tim", "1Tm", "I Timoteo"]
+    "alias": [
+      "Primera Carta a Timoteo",
+      "1 Tm",
+      "1Tim",
+      "1Tm",
+      "I Timoteo"
+    ]
   },
   {
     "id": "2-timoteo",
@@ -639,7 +907,13 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 4,
-    "alias": ["Segunda Carta a Timoteo", "2 Tm", "2Tim", "2Tm", "II Timoteo"]
+    "alias": [
+      "Segunda Carta a Timoteo",
+      "2 Tm",
+      "2Tim",
+      "2Tm",
+      "II Timoteo"
+    ]
   },
   {
     "id": "tito",
@@ -649,7 +923,11 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 3,
-    "alias": ["Carta a Tito", "Tt", "Ti"]
+    "alias": [
+      "Carta a Tito",
+      "Tt",
+      "Ti"
+    ]
   },
   {
     "id": "filemon",
@@ -659,7 +937,12 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 1,
-    "alias": ["Carta a Filemón", "Flm.", "Filemon", "Phm"]
+    "alias": [
+      "Carta a Filemón",
+      "Flm.",
+      "Filemon",
+      "Phm"
+    ]
   },
   {
     "id": "hebreos",
@@ -669,7 +952,11 @@
     "testamento": "NT",
     "grupo": "paulinas",
     "cantidadCapitulos": 13,
-    "alias": ["Carta a los Hebreos", "Hb", "Hebr"]
+    "alias": [
+      "Carta a los Hebreos",
+      "Hb",
+      "Hebr"
+    ]
   },
   {
     "id": "santiago",
@@ -679,7 +966,12 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 5,
-    "alias": ["Carta de Santiago", "St", "Stg", "San"]
+    "alias": [
+      "Carta de Santiago",
+      "St",
+      "Stg",
+      "San"
+    ]
   },
   {
     "id": "1-pedro",
@@ -689,7 +981,14 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 5,
-    "alias": ["Primera Carta de san Pedro", "1 P", "1Pe", "1P", "1 Ped", "I Pedro"]
+    "alias": [
+      "Primera Carta de san Pedro",
+      "1 P",
+      "1Pe",
+      "1P",
+      "1 Ped",
+      "I Pedro"
+    ]
   },
   {
     "id": "2-pedro",
@@ -699,7 +998,14 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 3,
-    "alias": ["Segunda Carta de san Pedro", "2 P", "2Pe", "2P", "2 Ped", "II Pedro"]
+    "alias": [
+      "Segunda Carta de san Pedro",
+      "2 P",
+      "2Pe",
+      "2P",
+      "2 Ped",
+      "II Pedro"
+    ]
   },
   {
     "id": "1-juan",
@@ -709,7 +1015,13 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 5,
-    "alias": ["Primera Carta de san Juan", "1Jn", "1 Jo", "1 J", "I Juan"]
+    "alias": [
+      "Primera Carta de san Juan",
+      "1Jn",
+      "1 Jo",
+      "1 J",
+      "I Juan"
+    ]
   },
   {
     "id": "2-juan",
@@ -719,7 +1031,13 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 1,
-    "alias": ["Segunda Carta de san Juan", "2Jn", "2 Jo", "2 J", "II Juan"]
+    "alias": [
+      "Segunda Carta de san Juan",
+      "2Jn",
+      "2 Jo",
+      "2 J",
+      "II Juan"
+    ]
   },
   {
     "id": "3-juan",
@@ -729,7 +1047,13 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 1,
-    "alias": ["Tercera Carta de san Juan", "3Jn", "3 Jo", "3 J", "III Juan"]
+    "alias": [
+      "Tercera Carta de san Juan",
+      "3Jn",
+      "3 Jo",
+      "3 J",
+      "III Juan"
+    ]
   },
   {
     "id": "judas",
@@ -739,7 +1063,12 @@
     "testamento": "NT",
     "grupo": "catolicas",
     "cantidadCapitulos": 1,
-    "alias": ["Carta de san Judas", "Jd", "Ju", "Judas Tadeo"]
+    "alias": [
+      "Carta de san Judas",
+      "Jd",
+      "Ju",
+      "Judas Tadeo"
+    ]
   },
   {
     "id": "apocalipsis",
@@ -749,6 +1078,10 @@
     "testamento": "NT",
     "grupo": "apocalipsis",
     "cantidadCapitulos": 22,
-    "alias": ["Revelación", "Apoc", "Apocalipsis de san Juan"]
+    "alias": [
+      "Revelación",
+      "Apoc",
+      "Apocalipsis de san Juan"
+    ]
   }
 ]
